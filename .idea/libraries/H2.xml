@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="H2">
+    <CLASSES>
+      <root url="jar://$USER_HOME$/iCloudDrive/Documents/School/cse360/h2/bin/h2-2.3.232.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>
