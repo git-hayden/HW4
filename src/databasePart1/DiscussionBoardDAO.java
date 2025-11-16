@@ -28,6 +28,7 @@ public class DiscussionBoardDAO {
     public DiscussionBoardDAO() throws SQLException {
         connectToDatabase();
     }
+
     //connect to db 
     private void connectToDatabase() throws SQLException {
         try {
@@ -247,5 +248,25 @@ public class DiscussionBoardDAO {
             } catch (SQLException e) {
                 e.printStackTrace();
             }
+        }
+
+        /*Creates a support ticket from a user
+         * Tickets are stored as questions with a special "TICKET" category 
+         */
+        public void createTicket(Question ticket) throws SQLException {
+            ticket.setCategory("TICKET");
+            createQuestion(ticket);
+        }
+
+        /*Gets all support tickets to populate the support ticket page for staff */
+        public Questions getAllTickets() throws SQLException {
+            Questions tickets = getAllQuestions();
+            return tickets.filterByCategory("TICKET");
+        }
+
+        /* Gets all tickets created by a specific user */
+        public Questions getTicketsByUser(String userName) throws SQLException {
+            Questions tickets = getAllQuestions();
+            return tickets.filterByAuthor(userName);
         }
     }

@@ -70,8 +70,19 @@ public class AdminHomePage {
             stage.setScene(staffChatPage.createScene());
         });
 
+        /* Ticket page button 
+         * Allows admins and instructors to access the ticket page
+        */
+        Button ticketsBtn = new Button("Tickets");
+        ticketsBtn.setPrefWidth(200);
+        ticketsBtn.setStyle("-fx-background-color: #4CAF50; -fx-text-fill: white;");
+        ticketsBtn.setOnAction(e -> {
+            TicketPage ticketPage = new TicketPage(stage, userName, "Admin", databaseHelper);
+            stage.setScene(ticketPage.createScene());
+        });
 
-        layout.getChildren().addAll(adminLabel, discussionBoardBtn, reviewerManagementBtn, staffChatBtn);
+
+        layout.getChildren().addAll(adminLabel, discussionBoardBtn, reviewerManagementBtn, staffChatBtn, ticketsBtn);
         return new Scene(layout, 800, 400);
     }
     
